@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-11",
+ "domains_listed": 1321,
+ "responding_domains": 1067,
+ "pq_domains": 723,
+ "pq_share": 0.6776007497656982,
+ "cnsa_hybrid_domains": 21,
+ "tls13_domains": 904,
+ "agencies_responding": 144,
+ "agencies_no_pq": 37,
+ "groups": {
+  "X25519MLKEM768": 1241,
+  "X25519": 442,
+  "CurveP256": 277,
+  "CurveP384": 59
+ },
+ "cert_sig_algs": {
+  "SHA256-RSA": 1462,
+  "ECDSA-SHA384": 302,
+  "ECDSA-SHA256": 249,
+  "SHA512-RSA": 5,
+  "SHA384-RSA": 1
+ },
+ "hosts_scanned": 2642,
+ "hosts_ok": 2019
+}

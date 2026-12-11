@@ -36,6 +36,8 @@ def main():
                     'cnsa': any(h.get('cnsa_hybrid_secp384r1mlkem1024') for h in ok),
                     'tls13': any(h.get('tls_version') == 'TLS 1.3' for h in ok)}
     resp = [d for d, s in dstat.items() if s['responding']]
+    if not resp:
+        sys.exit('no responding domains: refusing to publish an empty scan')
     n_resp = len(resp); n_pq = sum(dstat[d]['pq'] for d in resp); n_cnsa = sum(dstat[d]['cnsa'] for d in resp)
     n_tls13 = sum(dstat[d]['tls13'] for d in resp)
     hosts_ok = [r for r in rows if r['status'] == 'ok']

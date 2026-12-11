@@ -24,7 +24,7 @@ jobs:
           curl -fsSL -o data/current-federal.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv
           python3 tools/build_hosts.py data/current-federal.csv data/hosts.tsv
           touch data/optout.txt
-          awk -F'\t' -v s=${{ matrix.shard }} 'NR==FNR{o[$1]=1;next} FNR==1||o[$1]{next} (FNR % 2)==s' data/optout.txt data/hosts.tsv > shard.tsv
+          python3 tools/shard.py data/hosts.tsv data/optout.txt ${{ matrix.shard }} 2 > shard.tsv
           wc -l shard.tsv
       - name: scan
         run: |

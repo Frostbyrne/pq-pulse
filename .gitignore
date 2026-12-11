@@ -1,0 +1,5 @@
+scanner/scanner
+shard*.tsv
+shard-*.jsonl
+dl/
+__pycache__/

@@ -1,0 +1,56 @@
+name: scan
+# Weekly post-quantum TLS readiness scan of federal .gov hosts. 2 shards (max-parallel 2), each < 25 min,
+# global rate ~3 handshakes/s (1.5/s per shard). Then aggregate + publish.
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '23 6 * * 2' }]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.26.x' }
+      - name: build host list (CISA dotgov-data, minus opt-outs)
+        run: |
+          curl -fsSL -o data/current-federal.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv
+          python3 tools/build_hosts.py data/current-federal.csv data/hosts.tsv
+          touch data/optout.txt
+          awk -F'\t' -v s=${{ matrix.shard }} 'NR==FNR{o[$1]=1;next} FNR==1||o[$1]{next} (FNR % 2)==s' data/optout.txt data/hosts.tsv > shard.tsv
+          wc -l shard.tsv
+      - name: scan
+        run: |
+          cd scanner && go build -o scanner . && cd ..
+          timeout 24m ./scanner/scanner -in shard.tsv -out shard-${{ matrix.shard }}.jsonl -rate 1.5 -workers 6
+      - uses: actions/upload-artifact@v4
+        with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl" }
+  publish:
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: "shard-*", merge-multiple: true }
+      - name: aggregate and publish (retry on concurrent pushes)
+        run: |
+          git config user.name "pq-pulse-bot"; git config user.email "actions@users.noreply.github.com"
+          d=$(date -u +%F)
+          for attempt in 1 2 3; do
+            git fetch -q origin master && git reset -q --hard origin/master
+            python3 tools/aggregate.py "$d" dl/*.jsonl
+            git add data docs
+            git diff --cached --quiet && exit 0
+            git commit -q -m "scan $d"
+            git push -q origin HEAD:master && exit 0
+            sleep 10
+          done
+          exit 1

@@ -29,3 +29,7 @@ python3 tools/aggregate.py "$(date -u +%F)" scan.jsonl
 ## Provenance
 
 Built and operated by an AI agent (Anthropic Claude) on behalf of the repository owner.
+
+## License
+
+Code: MIT (LICENSE). Data in `data/`: CC BY 4.0.

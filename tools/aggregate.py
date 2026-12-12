@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate scan shards into data/latest.csv, data/agencies.csv, data/trend.csv and docs/index.html.
 
-usage: aggregate.py DATASET SCAN_DATE shard1.jsonl [shard2.jsonl ...]   (DATASET: federal | dotgov | tranco | f500)
+usage: aggregate.py DATASET SCAN_DATE shard1.jsonl [shard2.jsonl ...]   (DATASET: federal | dotgov | tranco | sp500)
 A domain counts as post-quantum (PQ) if its apex or www host negotiated a PQ hybrid group.
 """
 import csv, json, os, sys, html, collections, datetime
@@ -14,7 +14,7 @@ META = {
     'federal': {'title': 'federal .gov domains', 'group': 'organization', 'page': 'index.html', 'groupnote': 'Organization = "Organization name" in CISA\'s .gov registry data.'},
     'dotgov': {'title': 'state, local, tribal and other non-federal .gov domains', 'group': 'state / territory', 'page': 'states.html', 'groupnote': 'Grouped by the registrant State in CISA\'s .gov registry data (cities, counties, states, special and school districts, tribal and interstate bodies).'},
     'tranco': {'title': 'top websites (Tranco top 10k + a random 10k sample of ranks 10,001-1M)', 'group': 'segment', 'page': 'web.html', 'groupnote': 'Tranco list (tranco-list.eu), for context.'},
-    'f500': {'title': 'Fortune 500 company websites', 'group': 'segment', 'page': 'f500.html', 'groupnote': 'Fortune 500 company primary domains, for context.'},
+    'sp500': {'title': 'S&P 500 company websites (Wikidata)', 'group': 'segment', 'page': 'sp500.html', 'groupnote': 'S&P 500 member companies and official websites from Wikidata (CC0), for context.'},
 }
 
 
@@ -131,7 +131,7 @@ def build_site(S, agencies, trend):
     sig = ', '.join(f'{html.escape(g)}: {n}' for g, n in list(S['cert_sig_algs'].items())[:6])
     M = META[DATASET]
     nav = ' · '.join(f'<a href="{m["page"]}">{lab}</a>' if k != DATASET else f'<b>{lab}</b>'
-                     for k, m, lab in ((k, META[k], {'federal': 'Federal .gov', 'dotgov': 'State & local .gov', 'tranco': 'Top websites', 'f500': 'Fortune 500'}[k]) for k in META)
+                     for k, m, lab in ((k, META[k], {'federal': 'Federal .gov', 'dotgov': 'State & local .gov', 'tranco': 'Top websites', 'sp500': 'S&P 500'}[k]) for k in META)
                      if os.path.exists(D('docs', m['page'])) or k == DATASET)
     noun = 'federal organizations' if DATASET == 'federal' else ('states/territories' if DATASET == 'dotgov' else 'segments')
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

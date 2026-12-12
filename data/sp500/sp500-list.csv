@@ -1,0 +1,524 @@
+rank,company,domain
+1,3M,3m.com
+2,A. O. Smith,aosmith.com
+3,ADP,adp.com
+4,AES Corporation,aes.com
+5,AMD,amd.com
+6,AOL,aol.com
+7,APA Corporation,apachecorp.com
+8,AT&T,att.com
+9,AbbVie,abbvie.com
+10,Abbott Laboratories,abbott.com
+11,AbioMed,abiomed.com
+12,Accenture,accenture.com
+13,Activision Blizzard,activisionblizzard.com
+14,Adobe,adobe.com
+15,Advance Auto Parts,shop.advanceautoparts.com
+16,Aflac,aflac.com
+17,Agilent Technologies,agilent.com
+18,Air Products & Chemicals,airproducts.com
+19,Akamai Technologies,akamai.com
+20,Alaska Air Group,investor.alaskaair.com
+21,Albemarle Corporation,albemarle.com
+22,Alexandria Real Estate Equities,are.com
+23,Alexion Pharmaceuticals,alexion.com
+24,Align Technology,aligntech.com
+25,Allegion,allegion.com
+26,Alliant Energy,alliantenergy.com
+27,Allstate,allstate.com
+28,Alphabet Inc.,abc.xyz
+29,Altaba,altaba.com
+30,Altria,altria.com
+31,Amazon,amazon.com
+32,Amcor,amcor.com
+33,Ameren,ameren.com
+34,American Airlines Group,aa.com
+35,American Electric Power,aep.com
+36,American Express,americanexpress.com
+37,American International Group,aig.com
+38,American Tower Corporation,americantower.com
+39,American Water Works,amwater.com
+40,Ameriprise Financial,ameriprise.com
+41,Ametek,ametek.com
+42,Amgen,amgen.com
+43,Amphenol,amphenol.com
+44,Analog Devices,analog.com
+45,Aon plc,aon.com
+46,Apple Inc.,apple.com
+47,Applied Materials,appliedmaterials.com
+48,Aptiv,aptiv.com
+49,Arch Capital Group,archcapgroup.com
+50,Archer Daniels Midland,adm.com
+51,Arista Networks,arista.com
+52,Arthur J. Gallagher & Co.,ajg.com
+53,Assurant,assurant.com
+54,Atmos Energy,atmosenergy.com
+55,AutoZone,autozone.com
+56,Autodesk,autodesk.com
+57,AvalonBay,avaloncommunities.com
+58,Avery Dennison,avery.com
+59,Baker Hughes,bakerhughes.com
+60,Ball Corporation,ball.com
+61,Bank of America,bankofamerica.com
+62,Bath & Body Works,bathandbodyworks.com
+63,"Bath & Body Works, Inc.",lb.com
+64,Baxter International,baxter.com
+65,Becton Dickinson,bd.com
+66,Berkshire Hathaway,berkshirehathaway.com
+67,Best Buy,bestbuy.com
+68,Bethlehem Steel,bethsteel.com
+69,Bio-Rad Laboratories,bio-rad.com
+70,Biogen,biogen.com
+71,BlackRock,blackrock.com
+72,Boeing,boeing.com
+73,Booking Holdings,bookingholdings.com
+74,BorgWarner,borgwarner.com
+75,Boston Properties,bxp.com
+76,Boston Scientific,bostonscientific.com
+77,Bristol-Myers Squibb,bms.com
+78,Broadcom,broadcom.com
+79,Broadridge Financial Solutions,broadridge.com
+80,Brown & Brown,bbinsurance.com
+81,Brown-Forman,brown-forman.com
+82,Builders FirstSource,bldr.com
+83,Bunge Limited,bunge.com
+84,C. H. Robinson Worldwide,chrobinson.com
+85,CBRE Group,cbre.com
+86,CBS Corporation,cbscorporation.com
+87,CDW,cdw.com
+88,CF Industries,cfindustries.com
+89,CME Group,cmegroup.com
+90,CMS Energy,cmsenergy.com
+91,CSX Corporation,csx.com
+92,CVS Health,cvshealth.com
+93,Cadence Design Systems,cadence.com
+94,Campbell's,campbells.com
+95,Capital One,capitalone.com
+96,CarMax,carmax.com
+97,Cardinal Health,cardinalhealth.com
+98,Carnival Corporation,carnivalcorp.com
+99,Carrier Corporation,corporate.carrier.com
+100,Catalent Pharma Solutions,catalent.com
+101,Caterpillar Inc.,caterpillar.com
+102,"Cboe Global Markets, Inc.",cboe.com
+103,Celgene,celgene.com
+104,Cencora,cencora.com
+105,Centene Corporation,centene.com
+106,CenterPoint Energy,centerpointenergy.com
+107,Cerner,cerner.com
+108,Charles Schwab Corporation,schwab.com
+109,Charter Communications,charter.com
+110,Chevron Corporation,chevron.com
+111,Chipotle Mexican Grill,chipotle.com
+112,Chubb Corp.,chubb.com
+113,Church & Dwight,churchdwight.com
+114,Cincinnati Financial,cinfin.com
+115,Cintas,cintas.com
+116,Cisco,cisco.com
+117,Citigroup,citigroup.com
+118,Citizens Financial Group,citizensbank.com
+119,Citrix Systems,citrix.com
+120,Clorox,thecloroxcompany.com
+121,CoStar Group,costargroup.com
+122,Cognizant Technology Solutions,cognizant.com
+123,Colgate-Palmolive Company,colgatepalmolive.com
+124,Comcast,cmcsa.com
+125,Comerica,comerica.com
+126,"Conagra Brands, Inc.",conagrabrands.com
+127,ConocoPhillips,conocophillips.com
+128,Consolidated Edison,coned.com
+129,Constellation Brands,cbrands.com
+130,Copart,copart.com
+131,Corning Inc.,corning.com
+132,Corpay,corpay.com
+133,Corteva,corteva.com
+134,Costco,costco.com
+135,Coterra Energy,cabotog.com
+136,Crown Castle International Corp.,crowncastle.com
+137,Cummins,cummins.com
+138,D. R. Horton,drhorton.com
+139,DTE Energy,dteenergy.com
+140,DXC Technology,dxc.com
+141,Danaher Corporation,danaher.com
+142,Darden Restaurants,darden.com
+143,Deere & Company,deere.com
+144,Delta Air Lines,delta.com
+145,Dentsply Sirona,dentsplysirona.com
+146,Devon Energy,devonenergy.com
+147,Dexcom,dexcom.com
+148,Diamondback Energy,diamondbackenergy.com
+149,Digital Realty Trust,digitalrealty.com
+150,Discover Financial,discover.com
+151,Dish,dish.com
+152,Dollar General,dollargeneral.com
+153,Dollar Tree,dollartree.com
+154,Dominion Energy,dominionenergy.com
+155,Domino's Pizza,dominos.com
+156,Dover Corporation,dovercorporation.com
+157,Dow Inc.,dow.com
+158,DuPont,dupont.com
+159,Duke Energy,duke-energy.com
+160,Duke Realty,dukerealty.com
+161,EOG Resources,eogresources.com
+162,EQT,eqt.com
+163,Eastman Chemical Company,eastman.com
+164,Eaton Corporation,eaton.com
+165,Ecolab,ecolab.com
+166,Edison International,edison.com
+167,Edwards Lifesciences,edwardslifesciences.com
+168,Electronic Arts,ea.com
+169,"Elevance Health, Inc.",elevancehealth.com
+170,Eli Lilly and Company,lilly.com
+171,Emerson Electric,emerson.com
+172,Enphase Energy,enphase.com
+173,Entergy,entergy.com
+174,Equifax,equifax.com
+175,Equinix,equinix.com
+176,"Essex Property Trust, Inc.",essexapartmenthomes.com
+177,Estée Lauder Companies,elcompanies.com
+178,Everest Re,everestre.com
+179,Evergy,evergy.com
+180,Eversource Energy,eversource.com
+181,Exelon,exeloncorp.com
+182,Expedia Group,expediagroup.com
+183,Expeditors International,expeditors.com
+184,Extra Space Storage,extraspace.com
+185,ExxonMobil,corporate.exxonmobil.com
+186,"F5, Inc.",f5.com
+187,FMC Corporation,fmc.com
+188,Fastenal,fastenal.com
+189,FedEx,fedex.com
+190,Federal Realty Investment Trust,federalrealty.com
+191,Fidelity National Information Services,fisglobal.com
+192,Fifth Third Bancorp,ir.53.com
+193,First Republic Bank,firstrepublic.com
+194,FirstEnergy,firstenergycorp.com
+195,Fiserv,fiserv.com
+196,Flowserve,flowserve.com
+197,Ford Motor Company,ford.com
+198,Fortinet,fortinet.com
+199,Fortive,fortive.com
+200,Fortune Brands Home & Security,fbhs.com
+201,Fox Corporation,foxcorporation.com
+202,Franklin Templeton Investments,franklintempleton.com
+203,Freeport-McMoRan,fcx.com
+204,GE Aerospace,geaerospace.com
+205,Gap Inc.,gapinc.com
+206,Garmin Ltd.,garmin.com
+207,Gartner,gartner.com
+208,General Dynamics,gd.com
+209,General Mills,generalmills.com
+210,General Motors,gm.com
+211,Genuine Parts Company,genpt.com
+212,Gilead Sciences,gilead.com
+213,Global Payments,globalpaymentsinc.com
+214,Globe Life,globelifeinsurance.com
+215,Globe Life,torchmarkcorp.com
+216,Goldman Sachs,goldmansachs.com
+217,HCA Healthcare,hcahealthcare.com
+218,HF Sinclair,hollyfrontier.com
+219,HP Inc.,hp.com
+220,Halliburton,halliburton.com
+221,Hanesbrands,hanes.com
+222,Hasbro,shop.hasbro.com
+223,Healthpeak Properties,hcpi.com
+224,Henry Schein,henryschein.com
+225,Hess Corporation,hess.com
+226,Hewlett Packard Enterprise,hpe.com
+227,Hewlett-Packard,hp.com
+228,Hilton Worldwide,hilton.com
+229,Hologic,hologic.com
+230,Honeywell,honeywell.com
+231,Hormel,hormel.com
+232,Host Hotels & Resorts,hosthotels.com
+233,Howmet Aerospace,howmet.com
+234,Humana,humana.com
+235,Huntington Bancshares,huntington.com
+236,Huntington Ingalls Industries,hii.com
+237,IBM,ibm.com
+238,IDEX Corporation,idexcorp.com
+239,"IDEXX Laboratories, Inc.",idexx.com
+240,IPG Photonics,ntoire-polus.ru
+241,"IQVIA Holdings, Inc.",iqvia.com
+242,Illinois Tool Works,itw.com
+243,Illumina,illumina.com
+244,Incyte,incyte.com
+245,Ingersoll Rand,ingersollrand.com
+246,Intel,intel.com
+247,Intercontinental Exchange,theice.com
+248,International Flavors & Fragrances,iff.com
+249,International Paper,internationalpaper.com
+250,Interpublic Group of Companies,interpublic.com
+251,Intuit,intuit.com
+252,Intuitive Surgical,intuitive.com
+253,Invesco,invesco.com
+254,Iron Mountain Incorporated,ironmountain.com
+255,J. B. Hunt,jbhunt.com
+256,JPMorgan Chase,jpmorganchase.com
+257,Jabil,jabil.com
+258,Jack Henry & Associates,jackhenry.com
+259,Jacobs Engineering Group,jacobs.com
+260,Johnson & Johnson,jnj.com
+261,Johnson Controls,johnsoncontrols.com
+262,Juniper Networks,juniper.net
+263,KLA Corporation,kla.com
+264,Kansas City Southern,kcsouthern.com
+265,Kellogg's,kelloggcompany.com
+266,KeyBank,key.com
+267,Keysight Technologies,keysight.com
+268,Kimberly-Clark,kimberly-clark.com
+269,Kimco Realty,kimcorealty.com
+270,Kinder Morgan,kindermorgan.com
+271,Kohl's,kohls.com
+272,Kraft Heinz,kraftheinzcompany.com
+273,Kroger,kroger.com
+274,L3Harris Technologies,l3harris.com
+275,LKQ Corporation,lkqcorp.com
+276,LabCorp,labcorp.com
+277,Lam Research,lamresearch.com
+278,Lamb Weston,lambweston.com
+279,Las Vegas Sands,lasvegassands.com
+280,Leggett & Platt,leggett.com
+281,Leidos,leidos.com
+282,Lennar Corporation,lennar.com
+283,Lincoln National Corporation,lincolnfinancial.com
+284,Linde Group,linde.com
+285,Live Nation Entertainment,livenationentertainment.com
+286,Lockheed Martin,lockheedmartin.com
+287,Loews Corporation,loews.com
+288,Lowe's,lowes.com
+289,Lumen Technologies,lumen.com
+290,LyondellBasell,lyondellbasell.com
+291,M&T Bank,www3.mtb.com
+292,MAA,maac.com
+293,MGM Resorts International,mgmresorts.com
+294,MSCI,msci.com
+295,"Macy's, Inc.",macysinc.com
+296,Marathon Oil,marathonoil.com
+297,Marathon Petroleum,marathonpetroleum.com
+298,MarketAxess,marketaxess.com
+299,Marriott International,marriott.com
+300,Marsh & McLennan Companies,mmc.com
+301,Martin Marietta Materials,martinmarietta.com
+302,Masco,masco.com
+303,Mastercard,mastercard.com
+304,Maxim Integrated,maximintegrated.com
+305,McCormick & Company,mccormickcorporation.com
+306,McDonald's,mcdonalds.com
+307,McKesson Corporation,mckesson.com
+308,Medtronic plc,medtronic.com
+309,Merck & Co.,merck.com
+310,MetLife,metlife.com
+311,Meta Platforms,meta.com
+312,Mettler Toledo,mt.com
+313,Microchip Technology,microchip.com
+314,Micron Technology,micron.com
+315,Microsoft,microsoft.com
+316,Mohawk Industries,mohawkind.com
+317,Molson Coors Brewing Company,molsoncoors.com
+318,Mondelez International,mondelezinternational.com
+319,Monolithic Power Systems,monolithicpower.com
+320,Monster Beverage,monsterbevcorp.com
+321,Moody's Corporation,moodys.com
+322,Morgan Stanley,morganstanley.com
+323,Motorola Solutions,motorolasolutions.com
+324,Mylan,mylan.com
+325,NRG Energy,nrg.com
+326,"NVR, Inc.",nvrinc.com
+327,NYSE Euronext Liffe,nyx.com
+328,"Nasdaq, Inc.",business.nasdaq.com
+329,National Oilwell Varco,nov.com
+330,NetApp,netapp.com
+331,Newell Brands,newellbrands.com
+332,Newmont Mining Corporation,newmont.com
+333,News Corp,newscorp.com
+334,NextEra Energy,nexteraenergy.com
+335,NiSource,nisource.com
+336,Nielsen Company,nielsen.com
+337,Nike,nike.com
+338,Noble Energy,nobleenergyinc.com
+339,Norfolk Southern Railway,norfolksouthern.com
+340,Northern Trust,northerntrust.com
+341,Northrop Grumman Corporation,northropgrumman.com
+342,Nucor,nucor.com
+343,Nvidia,nvidia.com
+344,O'Reilly Auto Parts,oreillyauto.com
+345,ONEOK,oneok.com
+346,Occidental Petroleum,oxy.com
+347,Old Dominion Freight Line,odfl.com
+348,Omnicom Group,omnicomgroup.com
+349,Oracle Corporation,oracle.com
+350,Organon & Co.,organon.com
+351,Otis Worldwide Corporation,otis.com
+352,PACCAR,paccar.com
+353,PNC Financial Services,pnc.com
+354,PPG Industries,ppg.com
+355,PPL,pplweb.com
+356,PVH Corp.,pvh.com
+357,Packaging Corporation of America,packagingcorp.com
+358,Palo Alto Networks,paloaltonetworks.com
+359,Paramount Global,web.archive.org
+360,Parker Hannifin,parker.com
+361,Patterson Companies,pattersoncompanies.com
+362,Paychex,paychex.com
+363,Paycom,paycom.com
+364,Pentair,pentair.com
+365,People's United Financial,peoples.com
+366,PepsiCo,pepsico.com
+367,PerkinElmer,perkinelmer.com
+368,Perrigo Company Plc,perrigo.com
+369,Pfizer,pfizer.com
+370,Philip Morris International,pmi.com
+371,Phillips 66,phillips66.com
+372,Pinnacle West Capital Corporation,pinnaclewest.com
+373,Pioneer Natural Resources,pxd.com
+374,Principal Financial Group,principal.com
+375,Procter & Gamble,pg.com
+376,Progressive Corporation,progressive.com
+377,Prologis,prologis.com
+378,Prudential Financial,prudential.com
+379,Public Service Enterprise Group,pseg.com
+380,Public Storage,publicstorage.com
+381,PulteGroup,pulte.com
+382,Q1353939,etsy.com
+383,Q1471346,whirlpoolcorp.com
+384,Q295774,ansys.com
+385,Q444110,thehartford.com
+386,Q483551,walmart.com
+387,Q643674,thermofisher.com
+388,Q677085,gendigital.com
+389,Q942471,travelers.com
+390,Qorvo,qorvo.com
+391,Qualcomm,qualcomm.com
+392,Quanta Services,quantaservices.com
+393,Quest Diagnostics,questdiagnostics.com
+394,RTX,rtx.com
+395,Ralph Lauren Corporation,ralphlauren.com
+396,Raymond James Financial,raymondjames.com
+397,Realty Income Corporation,realtyincome.com
+398,Red Hat,redhat.com
+399,Regency Centers,regencycenters.com
+400,Regeneron Pharmaceuticals,regeneron.com
+401,Regions Financial Corporation,regions.com
+402,Republic Services,republicservices.com
+403,ResMed,resmed.com
+404,Rite Aid,riteaid.com
+405,Robert Half,roberthalf.com
+406,Rockwell Automation,rockwellautomation.com
+407,Rollins Inc.,rollins.com
+408,Roper Technologies,roperind.com
+409,Ross Dress for Less,rossstores.com
+410,Royal Caribbean Group,royalcaribbeangroup.com
+411,S&P Global,spglobal.com
+412,SBA Communications,sbasite.com
+413,SL Green Realty,slgreen.com
+414,SLB,slb.com
+415,Salesforce,salesforce.com
+416,Seagate Technology,seagate.com
+417,Sealed Air,sealedair.com
+418,Sempra,sempra.com
+419,ServiceNow,servicenow.com
+420,Sherwin-Williams,sherwin-williams.com
+421,Simon Property Group,simon.com
+422,Skyworks Solutions,skyworksinc.com
+423,Snap-on,snapon.com
+424,Solventum,solventum.com
+425,Southern Company,southerncompany.com
+426,Southwest Airlines,southwest.com
+427,Stanley Black & Decker,stanleyblackanddecker.com
+428,Staples Inc.,staples.com
+429,Starbucks,starbucks.com
+430,State Street Corporation,statestreet.com
+431,Stericycle,stericycle.com
+432,Steris,steris.com
+433,Stryker Corporation,stryker.com
+434,Synchrony Financial,synchronybank.com
+435,Synopsys,synopsys.com
+436,Sysco,sysco.com
+437,T-Mobile US,t-mobile.com
+438,T. Rowe Price,troweprice.com
+439,TE Connectivity,te.com
+440,TJX Companies,tjx.com
+441,Take-Two Interactive,take2games.com
+442,"Tapestry, Inc.",tapestry.com
+443,Target Corporation,target.com
+444,TechnipFMC,technipfmc.com
+445,Teledyne Technologies,teledyne.com
+446,Teleflex,teleflex.com
+447,Teradyne,teradyne.com
+448,Tesla,tesla.com
+449,Texas Instruments,ti.com
+450,Textron,textron.com
+451,The Bank of New York Mellon,bnymellon.com
+452,The Cigna Group,cigna.com
+453,The Coca-Cola Company,coca-colacompany.com
+454,The Cooper Companies,coopercos.com
+455,The Hershey Company,thehersheycompany.com
+456,The Home Depot,homedepot.com
+457,The J.M. Smucker Company,jmsmucker.com
+458,The Mosaic Company,mosaicco.com
+459,The Walt Disney Company,disney.com
+460,Tiffany & Co.,tiffany.com
+461,Tractor Supply Company,tractorsupply.com
+462,TransDigm Group Inc.,transdigm.com
+463,Travel + Leisure Co.,travelandleisureco.com
+464,Trimble,trimble.com
+465,Tripadvisor,tripadvisor.com
+466,Truist Financial,truist.com
+467,Tyler Technologies,tylertech.com
+468,Tyson Foods,tyson.com
+469,U.S. Bancorp,usbank.com
+470,UDR,udr.com
+471,Uber,uber.com
+472,Ulta Beauty,ulta.com
+473,Under Armour,underarmour.com
+474,Union Pacific Corporation,up.com
+475,United Airlines Holdings,ir.united.com
+476,United Parcel Service,ups.com
+477,United Rentals,unitedrentals.com
+478,UnitedHealth Group,uhc.com
+479,Universal Health Services,uhsinc.com
+480,Unum,unum.com
+481,VF Corporation,vfc.com
+482,Valero Energy,valero.com
+483,Varian Medical Systems,varian.com
+484,"Ventas, Inc.",ventasreit.com
+485,Verisign,verisign.com
+486,Verisk Analytics,verisk.com
+487,Verizon,verizon.com
+488,Vertex Pharmaceuticals,vrtx.com
+489,Viacom,viacom.com
+490,Viatris,viatris.com
+491,Visa Inc.,corporate.visa.com
+492,Vivmark Residential,equityapartments.com
+493,Vontier,vontier.com
+494,Vornado Realty Trust,vno.com
+495,Vulcan Materials Company,vulcanmaterials.com
+496,W. R. Berkley,wrberkley.com
+497,W. R. Grace and Company,grace.com
+498,W. W. Grainger,grainger.com
+499,WEC Energy Group,wisconsinenergy.com
+500,"WRKCo, Inc.",westrock.com
+501,Wabtec,wabteccorp.com
+502,Walgreens Boots Alliance,walgreensbootsalliance.com
+503,"Waste Management, Inc",wm.com
+504,Waters Corporation,waters.com
+505,Wells Fargo,wellsfargo.com
+506,Welltower,welltower.com
+507,West Pharmaceutical Services (United States),westpharma.com
+508,Western Digital,westerndigital.com
+509,Western Union,westernunion.com
+510,Weyerhaeuser,weyerhaeuser.com
+511,Whole Foods Market,wholefoodsmarket.com
+512,Williams Companies,williams.com
+513,Willis Towers Watson,wtwco.com
+514,Wynn Resorts,wynnresorts.com
+515,Xcel Energy,xcelenergy.com
+516,Xerox,xerox.com
+517,Xylem Inc.,xylem.com
+518,Yum! Brands,yum.com
+519,Zebra Technologies,zebra.com
+520,Zimmer Biomet Holdings,zimmer.com
+521,Zions Bancorporation,zionsbancorporation.com
+522,Zoetis,zoetis.com
+523,eBay,ebay.com

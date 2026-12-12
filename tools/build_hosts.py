@@ -4,7 +4,7 @@
   build_hosts.py federal  current-federal.csv  OUT     # CISA federal .gov; group = Organization name
   build_hosts.py dotgov   current-full.csv     OUT     # non-federal .gov; group = State, subgroup = Domain type
   build_hosts.py tranco   top-1m.csv           OUT [SEED]  # top 10k + seeded 10k sample of ranks 10,001-1M
-  build_hosts.py f500     f500.csv             OUT     # columns: rank,company,domain
+  build_hosts.py sp500    sp500-list.csv             OUT     # columns: rank,company,domain
 Apex and www. host are both scanned.
 """
 import csv, random, sys
@@ -41,11 +41,11 @@ def main():
         top, rest = doms[:10000], doms[10000:]
         sample = random.Random(seed).sample(rest, min(10000, len(rest)))
         entries = [(d, 'Tranco top 10k', '') for d in top] + [(d, 'Tranco 10k-1M (random sample)', '') for d in sample]
-    elif ds == 'f500':
+    elif ds == 'sp500':
         for r in csv.DictReader(open(src, newline='', encoding='utf-8')):
             d = r['domain'].strip().lower().removeprefix('https://').removeprefix('http://').removeprefix('www.').strip('/')
             if d:
-                entries.append((d, 'Fortune 500', r.get('company', '')))
+                entries.append((d, 'S&P 500', r.get('company', '')))
     else:
         sys.exit(f'unknown dataset {ds}')
     seen = set()

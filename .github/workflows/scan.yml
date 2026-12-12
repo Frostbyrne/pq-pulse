@@ -1,20 +1,20 @@
 name: scan
 # Post-quantum TLS readiness scans. Datasets: federal (weekly), dotgov = state/local/tribal .gov (weekly),
-# tranco = top-10k + random 10k sample of the Tranco 1M (monthly), f500 (monthly).
+# tranco = top-10k + random 10k sample of the Tranco 1M (monthly), sp500 = S&P 500 per Wikidata (monthly).
 # Politeness: one handshake per host per scan (+1 CNSA-only handshake for PQ-capable hosts), ~3 handshakes/s
 # globally (2 concurrent shards x 1.5/s), opt-outs honoured. Each shard job < 25 min.
 on:
   workflow_dispatch:
     inputs:
       dataset:
-        description: 'federal | dotgov | tranco | f500'
+        description: 'federal | dotgov | tranco | sp500'
         required: true
         default: federal
   schedule:
     - { cron: '23 6 * * 2' }    # federal, Tuesdays
     - { cron: '7 2 * * 6' }     # dotgov, Saturdays (overnight UTC)
     - { cron: '41 3 1 * *' }    # tranco, monthly
-    - { cron: '11 9 2 * *' }    # f500, monthly
+    - { cron: '11 9 2 * *' }    # sp500, monthly
 permissions:
   contents: write
 jobs:
@@ -30,10 +30,10 @@ jobs:
           ds="${{ inputs.dataset }}"
           if [ -z "$ds" ]; then
             case "${{ github.event.schedule }}" in
-              '7 2 * * 6') ds=dotgov ;; '41 3 1 * *') ds=tranco ;; '11 9 2 * *') ds=f500 ;; *) ds=federal ;;
+              '7 2 * * 6') ds=dotgov ;; '41 3 1 * *') ds=tranco ;; '11 9 2 * *') ds=sp500 ;; *) ds=federal ;;
             esac
           fi
-          case "$ds" in federal) n=2 ;; dotgov) n=22 ;; tranco) n=26 ;; f500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
+          case "$ds" in federal) n=2 ;; dotgov) n=22 ;; tranco) n=26 ;; sp500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
           echo "dataset=$ds" >> $GITHUB_OUTPUT; echo "n=$n" >> $GITHUB_OUTPUT
           echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> $GITHUB_OUTPUT
   scan:
@@ -56,7 +56,7 @@ jobs:
             federal) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv ;;
             dotgov) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv ;;
             tranco) curl -fsSL -L -o t.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q t.zip && mv top-1m.csv src.csv ;;
-            f500) cp data/f500/f500-list.csv src.csv ;;
+            sp500) cp data/sp500/sp500-list.csv src.csv ;;
           esac
           python3 tools/build_hosts.py "$ds" src.csv hosts.tsv $(date -u +%Y%V)
           touch data/optout.txt

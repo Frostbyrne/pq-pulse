@@ -97,7 +97,30 @@ def main():
                'hosts_by_provider': dict(prov_all.most_common())}
     json.dump(summary, open(DD('summary.json'), 'w'), indent=1)
     build_site(summary, agencies, trend)
+    build_compare()
     print(json.dumps({k: v for k, v in summary.items() if k not in ('groups', 'cert_sig_algs')}, indent=1))
+
+
+def build_compare():
+    rows = []
+    labels = {'federal': ('Federal .gov', 'index.html'), 'dotgov': ('State, local & tribal .gov', 'states.html'),
+              'tranco': ('Top websites (Tranco)', 'web.html'), 'sp500': ('S&P 500 companies', 'sp500.html')}
+    for k, (lab, page) in labels.items():
+        p = os.path.join(ROOT, 'data', k, 'summary.json')
+        if not os.path.exists(p):
+            continue
+        S = json.load(open(p))
+        rows.append(f'<tr><td><a href="{page}">{html.escape(lab)}</a></td><td>{S["date"]}</td><td>{S["responding_domains"]}</td>'
+                    f'<td><b>{pct(S["pq_share"])}</b></td><td>{S["cnsa_hybrid_domains"]} ({pct(S["cnsa_hybrid_domains"] / S["responding_domains"])})</td>'
+                    f'<td>{pct(S["tls13_domains"] / S["responding_domains"])}</td></tr>')
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PQ Pulse: comparison</title>
+<style>body{{font-family:system-ui,sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;line-height:1.5}}table{{border-collapse:collapse}}td,th{{border-bottom:1px solid #ddd;padding:5px 10px;text-align:left}}</style></head><body>
+<p><small><a href="index.html">Federal .gov</a> · <a href="states.html">State &amp; local .gov</a> · <a href="web.html">Top websites</a> · <a href="sp500.html">S&amp;P 500</a> · <b>Compare</b></small></p>
+<h1>PQ Pulse: how does government compare?</h1>
+<p>Share of responding domains (apex or www) that negotiate a hybrid post-quantum TLS key exchange, and of those accepting the CNSA 2.0-level hybrid SecP384r1MLKEM1024, by dataset. Same scanner, same politeness rules.</p>
+<table><tr><th>dataset</th><th>scan date</th><th>responding domains</th><th>post-quantum key exchange</th><th>CNSA 2.0 hybrid (ML-KEM-1024)</th><th>TLS 1.3</th></tr>{''.join(rows)}</table>
+<p><small>Measurements, not a compliance assessment. Methodology and data: <a href="https://github.com/Frostbyrne/pq-pulse">github.com/Frostbyrne/pq-pulse</a>.</small></p></body></html>'''
+    open(os.path.join(ROOT, 'docs', 'compare.html'), 'w').write(page)
 
 
 def pct(x):
@@ -132,7 +155,7 @@ def build_site(S, agencies, trend):
     M = META[DATASET]
     nav = ' · '.join(f'<a href="{m["page"]}">{lab}</a>' if k != DATASET else f'<b>{lab}</b>'
                      for k, m, lab in ((k, META[k], {'federal': 'Federal .gov', 'dotgov': 'State & local .gov', 'tranco': 'Top websites', 'sp500': 'S&P 500'}[k]) for k in META)
-                     if os.path.exists(D('docs', m['page'])) or k == DATASET)
+                     if os.path.exists(D('docs', m['page'])) or k == DATASET) + ' · <a href="compare.html">Compare</a>'
     noun = 'federal organizations' if DATASET == 'federal' else ('states/territories' if DATASET == 'dotgov' else 'segments')
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PQ Pulse: post-quantum readiness of {html.escape(M['title'])}</title>

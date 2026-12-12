@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-12",
+ "domains_listed": 522,
+ "responding_domains": 516,
+ "pq_domains": 457,
+ "pq_share": 0.8856589147286822,
+ "cnsa_hybrid_domains": 14,
+ "tls13_domains": 485,
+ "agencies_responding": 1,
+ "agencies_no_pq": 0,
+ "groups": {
+  "X25519MLKEM768": 766,
+  "X25519": 154,
+  "CurveP256": 76,
+  "CurveP384": 10
+ },
+ "cert_sig_algs": {
+  "SHA256-RSA": 700,
+  "ECDSA-SHA384": 159,
+  "ECDSA-SHA256": 143,
+  "SHA384-RSA": 2,
+  "SHA512-RSA": 2
+ },
+ "hosts_scanned": 1044,
+ "hosts_ok": 1006,
+ "pq_hosts_by_provider": {
+  "Akamai": 228,
+  "Cloudflare": 196,
+  "Amazon (AWS/CloudFront)": 112,
+  "Fastly": 80,
+  "other networks": 52,
+  "Imperva (Incapsula)": 47,
+  "Microsoft (Azure)": 34,
+  "Google": 11,
+  "Sucuri (GoDaddy)": 3,
+  "Meta": 2,
+  "CDN77": 1
+ },
+ "hosts_by_provider": {
+  "Akamai": 235,
+  "Cloudflare": 208,
+  "Amazon (AWS/CloudFront)": 181,
+  "other networks": 150,
+  "Fastly": 93,
+  "Microsoft (Azure)": 63,
+  "Imperva (Incapsula)": 49,
+  "Google": 19,
+  "Sucuri (GoDaddy)": 3,
+  "OVH": 2,
+  "Meta": 2,
+  "CDN77": 1
+ },
+ "cnsa_by_provider": {
+  "Amazon (AWS/CloudFront)": 14,
+  "Sucuri (GoDaddy)": 3,
+  "other networks": 1
+ }
+}

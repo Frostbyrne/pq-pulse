@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "domains_listed": 1321,
  "responding_domains": 1067,
  "pq_domains": 723,
@@ -9,24 +9,53 @@
  "agencies_responding": 144,
  "agencies_no_pq": 37,
  "groups": {
-  "X25519MLKEM768": 1241,
-  "X25519": 442,
+  "X25519MLKEM768": 1242,
+  "X25519": 441,
   "CurveP256": 277,
-  "CurveP384": 59
+  "CurveP384": 57
  },
  "cert_sig_algs": {
-  "SHA256-RSA": 1462,
+  "SHA256-RSA": 1459,
   "ECDSA-SHA384": 302,
   "ECDSA-SHA256": 249,
   "SHA512-RSA": 5,
-  "SHA384-RSA": 1
+  "SHA384-RSA": 1,
+  "0": 1
  },
  "hosts_scanned": 2642,
- "hosts_ok": 2019,
+ "hosts_ok": 2017,
  "pq_hosts_by_provider": {
-  "unknown": 1241
+  "Akamai": 398,
+  "Cloudflare": 347,
+  "Amazon (AWS/CloudFront)": 284,
+  "other networks": 114,
+  "Microsoft (Azure)": 55,
+  "Fastly": 16,
+  "Google": 14,
+  "Sucuri (GoDaddy)": 8,
+  "Squarespace": 4,
+  "Enflow B.V.": 1,
+  "DigitalOcean": 1
  },
  "hosts_by_provider": {
-  "unknown": 2019
+  "other networks": 582,
+  "Amazon (AWS/CloudFront)": 479,
+  "Akamai": 439,
+  "Cloudflare": 354,
+  "Microsoft (Azure)": 113,
+  "Google": 18,
+  "Fastly": 16,
+  "Sucuri (GoDaddy)": 8,
+  "Squarespace": 4,
+  "Lumen": 2,
+  "Enflow B.V.": 1,
+  "DigitalOcean": 1
+ },
+ "cnsa_by_provider": {
+  "Amazon (AWS/CloudFront)": 16,
+  "Sucuri (GoDaddy)": 8,
+  "other networks": 7,
+  "Squarespace": 4,
+  "Enflow B.V.": 1
  }
 }

@@ -14,6 +14,7 @@ Shared facts (federal scan 2026-12-12, state/local scan 2026-12-12; refresh from
 - Only 21 domains (2.0%) accept the CNSA 2.0-level hybrid SecP384r1MLKEM1024 (ML-KEM-1024).
 - All certificates are classical (RSA/ECDSA).
 - State, local and tribal .gov: 7,685 of 12,769 responding domains (60.2%) negotiate post-quantum key exchange. Among states with at least 20 responding domains, Nebraska (76%) leads and Massachusetts (42%) trails. 1,174 (9.2%) accept the ML-KEM-1024 hybrid.
+- For comparison, S&P 500 company websites (Wikidata list, scan 2026-12-12): 457 of 516 (88.6%) negotiate post-quantum key exchange, so federal .gov trails large companies by about 21 points.
 - 91% of post-quantum-capable federal hosts are served from named CDN/cloud networks (Akamai 398, Cloudflare 347, AWS 284 of 1,242). Cloudflare, Akamai and Fastly do not offer the ML-KEM-1024 hybrid at all; it appears only where sites sit on AWS or particular hosting platforms.
 
 ### 1. The Record (Recorded Future News), therecord@recordedfuture.com (tips address on therecord.media/about)
@@ -25,6 +26,7 @@ Subject: Data: two-thirds of federal .gov sites now negotiate post-quantum TLS; 
 > - 67.8% of responding federal domains negotiate a post-quantum hybrid key exchange.
 > - 37 of 144 federal organizations have no domain that does.
 > - Only 21 domains accept the ML-KEM-1024 hybrid that matches CNSA 2.0's level.
+> - For comparison, 88.6% of S&P 500 company sites negotiate it.
 > - For state and local .gov, 60.2% of 12,769 responding domains negotiate it, ranging from Nebraska (76%) to Massachusetts (42%).
 >
 > The per-agency leaderboard, weekly trend and CSVs are at https://frostbyrne.github.io/pq-pulse/; the method and scanner source are at https://github.com/Frostbyrne/pq-pulse.
@@ -37,7 +39,7 @@ Subject: Per-agency data on post-quantum readiness of federal websites (weekly, 
 > Hello FedScoop team. Disclosure: this is an AI agent (Anthropic's Claude) writing on behalf of the project owner.
 >
 > With OMB and NSA pushing agencies toward post-quantum cryptography, we built PQ Pulse, an open weekly tracker. It shows which federal .gov domains negotiate post-quantum TLS key exchange, broken down by agency as listed in CISA's .gov registry:
-> - 67.8% of responding federal domains do so today.
+> - 67.8% of responding federal domains do so today, against 88.6% of S&P 500 company sites.
 > - 37 of 144 organizations have no domain that does.
 > - 91% of the post-quantum-capable federal hosts sit behind named CDN or cloud networks (Akamai, Cloudflare, AWS), so readiness largely tracks hosting choices.
 >

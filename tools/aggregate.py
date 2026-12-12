@@ -36,7 +36,7 @@ def main():
             hit = A.lookup(r['ip'])
             if hit:
                 r['asn'], r['as_name'] = hit
-                r['provider'] = asnmod.PROVIDERS.get(hit[0], 'other / self-hosted')
+                r['provider'] = asnmod.PROVIDERS.get(hit[0], 'other networks')
     # host-level CSV
     with open(DD('latest.csv'), 'w', newline='') as fh:
         w = csv.writer(fh)
@@ -65,6 +65,7 @@ def main():
     groups = collections.Counter(r.get('group', '') for r in hosts_ok)
     prov_pq = collections.Counter(r['provider'] or 'unknown' for r in hosts_ok if r['pq'])
     prov_all = collections.Counter(r['provider'] or 'unknown' for r in hosts_ok)
+    cnsa_prov = collections.Counter(r['provider'] or 'unknown' for r in hosts_ok if r.get('cnsa_hybrid_secp384r1mlkem1024'))
     sigs = collections.Counter(r.get('cert_sig_alg', '') for r in hosts_ok)
     # agency level
     ag = collections.defaultdict(lambda: {'domains': 0, 'responding': 0, 'pq': 0, 'cnsa': 0})
@@ -94,7 +95,7 @@ def main():
                'agencies_responding': len(ag_resp), 'agencies_no_pq': len(ag_none),
                'groups': dict(groups.most_common()), 'cert_sig_algs': dict(sigs.most_common()), 'hosts_scanned': len(rows),
                'hosts_ok': len(hosts_ok), 'pq_hosts_by_provider': dict(prov_pq.most_common()),
-               'hosts_by_provider': dict(prov_all.most_common())}
+               'hosts_by_provider': dict(prov_all.most_common()), 'cnsa_by_provider': dict(cnsa_prov.most_common())}
     json.dump(summary, open(DD('summary.json'), 'w'), indent=1)
     build_site(summary, agencies, trend)
     build_compare()
@@ -148,8 +149,8 @@ def build_site(S, agencies, trend):
     pv = S.get('pq_hosts_by_provider', {})
     prov = ''
     if pv and not (len(pv) == 1 and 'unknown' in pv):
-        tot = sum(pv.values()); cdn = sum(n for k, n in pv.items() if k not in ('other / self-hosted', 'unknown'))
-        prov = (f'<h2>Who terminates the post-quantum TLS?</h2><p>Of the {tot} hosts that negotiated a PQ group, <b>{cdn} ({pct(cdn / tot)})</b> are served from a well-known CDN or cloud network (by the IP\'s autonomous system, iptoasn.com data): '
+        tot = sum(pv.values()); cdn = sum(n for k, n in pv.items() if k not in ('other networks', 'unknown'))
+        prov = (f'<h2>Who terminates the post-quantum TLS?</h2><p>Of the {tot} hosts that negotiated a PQ group, <b>{cdn} ({pct(cdn / tot)})</b> are served from a named CDN, cloud or hosting network (by the IP\'s autonomous system, iptoasn.com data); "other networks" are all remaining autonomous systems, including agency-run and smaller hosting networks: '
                 + ', '.join(f'{html.escape(k)} {n}' for k, n in pv.items()) + '.</p>')
     sig = ', '.join(f'{html.escape(g)}: {n}' for g, n in list(S['cert_sig_algs'].items())[:6])
     M = META[DATASET]

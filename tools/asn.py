@@ -7,6 +7,7 @@ PROVIDERS = {  # well-known CDN / cloud networks (ASN -> label)
     8075: 'Microsoft (Azure)', 8068: 'Microsoft (Azure)', 13414: 'Twitter', 32934: 'Meta', 19551: 'Imperva (Incapsula)',
     209: 'Lumen', 3356: 'Lumen', 14061: 'DigitalOcean', 63949: 'Akamai (Linode)', 22612: 'Namecheap', 46606: 'Unified Layer',
     26496: 'GoDaddy', 398324: 'Censys', 30081: 'CacheNetworks', 60068: 'CDN77', 54825: 'Packet', 36183: 'Akamai',
+    53831: 'Squarespace', 30148: 'Sucuri (GoDaddy)', 209626: 'Enflow B.V.', 16276: 'OVH', 24940: 'Hetzner', 8560: 'IONOS', 397273: 'Render', 16397: 'Equinix',
 }
 
 

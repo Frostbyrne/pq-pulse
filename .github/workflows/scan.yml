@@ -33,7 +33,7 @@ jobs:
               '7 2 * * 6') ds=dotgov ;; '41 3 1 * *') ds=tranco ;; '11 9 2 * *') ds=sp500 ;; *) ds=federal ;;
             esac
           fi
-          case "$ds" in federal) n=2 ;; dotgov) n=22 ;; tranco) n=26 ;; sp500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
+          case "$ds" in federal) n=2 ;; dotgov) n=24 ;; tranco) n=40 ;; sp500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
           echo "dataset=$ds" >> $GITHUB_OUTPUT; echo "n=$n" >> $GITHUB_OUTPUT
           echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> $GITHUB_OUTPUT
   scan:
@@ -65,9 +65,10 @@ jobs:
       - name: scan
         run: |
           cd scanner && go build -o scanner . && cd ..
-          timeout 24m ./scanner/scanner -in shard.tsv -out shard-${{ matrix.shard }}.jsonl -rate 1.5 -workers 6
+          timeout 23m ./scanner/scanner -in shard.tsv -out shard-${{ matrix.shard }}.jsonl -rate 1.5 -workers 6 || echo "scan ended early (partial shard kept)"
       - uses: actions/upload-artifact@v4
-        with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl" }
+        if: always()
+        with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl", if-no-files-found: ignore }
   publish:
     needs: [plan, scan]
     if: always() && needs.scan.result != 'cancelled'

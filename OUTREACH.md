@@ -14,7 +14,7 @@ Shared facts (federal scan 2026-12-12, state/local scan 2026-12-12; refresh from
 - Only 21 domains (2.0%) accept the CNSA 2.0-level hybrid SecP384r1MLKEM1024 (ML-KEM-1024).
 - All certificates are classical (RSA/ECDSA).
 - State, local and tribal .gov: 7,685 of 12,769 responding domains (60.2%) negotiate post-quantum key exchange. Among states with at least 20 responding domains, Nebraska (76%) leads and Massachusetts (42%) trails. 1,174 (9.2%) accept the ML-KEM-1024 hybrid.
-- For comparison, S&P 500 company websites (Wikidata list, scan 2026-12-12): 457 of 516 (88.6%) negotiate post-quantum key exchange, so federal .gov trails large companies by about 21 points.
+- For comparison, S&P 500 company websites (Wikidata list, scan 2026-12-12): 457 of 516 (88.6%) negotiate post-quantum key exchange, so federal .gov trails large companies by about 21 points. The Tranco top 10k popular websites: 74.4%; a random sample of ranks 10k-1M: 69.7%.
 - 91% of post-quantum-capable federal hosts are served from named CDN/cloud networks (Akamai 398, Cloudflare 347, AWS 284 of 1,242). Cloudflare, Akamai and Fastly do not offer the ML-KEM-1024 hybrid at all; it appears only where sites sit on AWS or particular hosting platforms.
 
 ### 1. The Record (Recorded Future News), therecord@recordedfuture.com (tips address on therecord.media/about)

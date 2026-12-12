@@ -1,30 +1,66 @@
 name: scan
-# Weekly post-quantum TLS readiness scan of federal .gov hosts. 2 shards (max-parallel 2), each < 25 min,
-# global rate ~3 handshakes/s (1.5/s per shard). Then aggregate + publish.
+# Post-quantum TLS readiness scans. Datasets: federal (weekly), dotgov = state/local/tribal .gov (weekly),
+# tranco = top-10k + random 10k sample of the Tranco 1M (monthly), f500 (monthly).
+# Politeness: one handshake per host per scan (+1 CNSA-only handshake for PQ-capable hosts), ~3 handshakes/s
+# globally (2 concurrent shards x 1.5/s), opt-outs honoured. Each shard job < 25 min.
 on:
   workflow_dispatch:
-  schedule: [{ cron: '23 6 * * 2' }]
+    inputs:
+      dataset:
+        description: 'federal | dotgov | tranco | f500'
+        required: true
+        default: federal
+  schedule:
+    - { cron: '23 6 * * 2' }    # federal, Tuesdays
+    - { cron: '7 2 * * 6' }     # dotgov, Saturdays (overnight UTC)
+    - { cron: '41 3 1 * *' }    # tranco, monthly
+    - { cron: '11 9 2 * *' }    # f500, monthly
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      dataset: ${{ steps.p.outputs.dataset }}
+      shards: ${{ steps.p.outputs.shards }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - id: p
+        run: |
+          ds="${{ inputs.dataset }}"
+          if [ -z "$ds" ]; then
+            case "${{ github.event.schedule }}" in
+              '7 2 * * 6') ds=dotgov ;; '41 3 1 * *') ds=tranco ;; '11 9 2 * *') ds=f500 ;; *) ds=federal ;;
+            esac
+          fi
+          case "$ds" in federal) n=2 ;; dotgov) n=22 ;; tranco) n=26 ;; f500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
+          echo "dataset=$ds" >> $GITHUB_OUTPUT; echo "n=$n" >> $GITHUB_OUTPUT
+          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> $GITHUB_OUTPUT
   scan:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 28
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        shard: [0, 1]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: '1.26.x' }
-      - name: build host list (CISA dotgov-data, minus opt-outs)
+      - name: build host list (minus opt-outs)
         run: |
-          curl -fsSL -o data/current-federal.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv
-          python3 tools/build_hosts.py data/current-federal.csv data/hosts.tsv
+          ds=${{ needs.plan.outputs.dataset }}
+          case "$ds" in
+            federal) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv ;;
+            dotgov) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv ;;
+            tranco) curl -fsSL -L -o t.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q t.zip && mv top-1m.csv src.csv ;;
+            f500) cp data/f500/f500-list.csv src.csv ;;
+          esac
+          python3 tools/build_hosts.py "$ds" src.csv hosts.tsv $(date -u +%Y%V)
           touch data/optout.txt
-          python3 tools/shard.py data/hosts.tsv data/optout.txt ${{ matrix.shard }} 2 > shard.tsv
+          python3 tools/shard.py hosts.tsv data/optout.txt ${{ matrix.shard }} ${{ needs.plan.outputs.n }} > shard.tsv
           wc -l shard.tsv
       - name: scan
         run: |
@@ -33,9 +69,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl" }
   publish:
-    needs: scan
+    needs: [plan, scan]
+    if: always() && needs.scan.result != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -43,15 +80,14 @@ jobs:
       - name: aggregate and publish (retry on concurrent pushes)
         run: |
           git config user.name "pq-pulse-bot"; git config user.email "actions@users.noreply.github.com"
-          d=$(date -u +%F)
+          d=$(date -u +%F); ds=${{ needs.plan.outputs.dataset }}
           curl -fsSL -o /tmp/ip2asn.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz && export IP2ASN=/tmp/ip2asn.tsv.gz || echo "ip2asn unavailable"
-
           for attempt in 1 2 3; do
             git fetch -q origin master && git reset -q --hard origin/master
-            python3 tools/aggregate.py "$d" dl/*.jsonl
+            python3 tools/aggregate.py "$ds" "$d" dl/*.jsonl
             git add data docs
             git diff --cached --quiet && exit 0
-            git commit -q -m "scan $d"
+            git commit -q -m "scan $ds $d"
             git push -q origin HEAD:master && exit 0
             sleep 10
           done

@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-12",
+ "domains_listed": 15930,
+ "responding_domains": 12769,
+ "pq_domains": 7685,
+ "pq_share": 0.6018482261727621,
+ "cnsa_hybrid_domains": 1174,
+ "tls13_domains": 10414,
+ "agencies_responding": 57,
+ "agencies_no_pq": 1,
+ "groups": {
+  "X25519MLKEM768": 14295,
+  "X25519": 5784,
+  "CurveP384": 3580,
+  "CurveP256": 1146
+ },
+ "cert_sig_algs": {
+  "SHA256-RSA": 15321,
+  "ECDSA-SHA256": 5864,
+  "ECDSA-SHA384": 3580,
+  "SHA512-RSA": 19,
+  "SHA384-RSA": 14,
+  "SHA1-RSA": 5,
+  "MD5-RSA": 2
+ },
+ "hosts_scanned": 31860,
+ "hosts_ok": 24805,
+ "pq_hosts_by_provider": {
+  "Cloudflare": 7398,
+  "other / self-hosted": 3044,
+  "Amazon (AWS/CloudFront)": 1824,
+  "Microsoft (Azure)": 696,
+  "Fastly": 438,
+  "Akamai": 399,
+  "Google": 381,
+  "Imperva (Incapsula)": 66,
+  "DigitalOcean": 27,
+  "Akamai (Linode)": 16,
+  "CDN77": 4,
+  "Lumen": 1,
+  "Namecheap": 1
+ },
+ "hosts_by_provider": {
+  "other / self-hosted": 10236,
+  "Cloudflare": 7416,
+  "Amazon (AWS/CloudFront)": 4028,
+  "Microsoft (Azure)": 1168,
+  "Google": 490,
+  "Fastly": 448,
+  "Akamai": 399,
+  "DigitalOcean": 190,
+  "Unified Layer": 135,
+  "Akamai (Linode)": 92,
+  "Imperva (Incapsula)": 66,
+  "GoDaddy": 61,
+  "Namecheap": 55,
+  "Lumen": 17,
+  "CDN77": 4
+ }
+}

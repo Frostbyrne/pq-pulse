@@ -44,6 +44,8 @@ jobs:
         run: |
           git config user.name "pq-pulse-bot"; git config user.email "actions@users.noreply.github.com"
           d=$(date -u +%F)
+          curl -fsSL -o /tmp/ip2asn.tsv.gz https://iptoasn.com/data/ip2asn-combined.tsv.gz && export IP2ASN=/tmp/ip2asn.tsv.gz || echo "ip2asn unavailable"
+
           for attempt in 1 2 3; do
             git fetch -q origin master && git reset -q --hard origin/master
             python3 tools/aggregate.py "$d" dl/*.jsonl

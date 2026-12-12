@@ -41,6 +41,7 @@ type Result struct {
 	CertKeyAlg  string `json:"cert_key_alg,omitempty"`
 	CertValid   bool   `json:"cert_chain_valid"`
 	CNSAHybrid  *bool  `json:"cnsa_hybrid_secp384r1mlkem1024,omitempty"`
+	IP          string `json:"ip,omitempty"`
 	Scanner     string `json:"scanner"`
 }
 
@@ -63,17 +64,26 @@ func classify(err error) string {
 }
 
 func handshake(host string, groups []tls.CurveID, timeout time.Duration) (*tls.ConnectionState, error) {
+	st, _, err := handshakeIP(host, groups, timeout)
+	return st, err
+}
+
+func handshakeIP(host string, groups []tls.CurveID, timeout time.Duration) (*tls.ConnectionState, string, error) {
 	d := &net.Dialer{Timeout: timeout}
 	cfg := &tls.Config{ServerName: host, InsecureSkipVerify: true, MinVersion: tls.VersionTLS12, CurvePreferences: groups}
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	c, err := (&tls.Dialer{NetDialer: d, Config: cfg}).DialContext(ctx, "tcp", net.JoinHostPort(host, "443"))
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	st := c.(*tls.Conn).ConnectionState()
+	ip := ""
+	if a, ok := c.RemoteAddr().(*net.TCPAddr); ok {
+		ip = a.IP.String()
+	}
 	c.Close()
-	return &st, nil
+	return &st, ip, nil
 }
 
 func main() {
@@ -108,11 +118,12 @@ func main() {
 			for r := range jobs {
 				res := Result{Host: r[0], Domain: r[1], Agency: r[2], Org: r[3], Time: time.Now().UTC().Format(time.RFC3339), Scanner: "pq-pulse/1 " + runtime.Version()}
 				<-tick.C
-				st, err := handshake(r[0], []tls.CurveID{tls.X25519MLKEM768, tls.SecP256r1MLKEM768, tls.SecP384r1MLKEM1024, tls.X25519, tls.CurveP256, tls.CurveP384}, *timeout)
+				st, ip, err := handshakeIP(r[0], []tls.CurveID{tls.X25519MLKEM768, tls.SecP256r1MLKEM768, tls.SecP384r1MLKEM1024, tls.X25519, tls.CurveP256, tls.CurveP384}, *timeout)
 				if err != nil {
 					res.Status, res.Detail = classify(err), truncate(err.Error(), 160)
 				} else {
 					res.Status = "ok"
+					res.IP = ip
 					res.TLSVersion = tls.VersionName(st.Version)
 					res.Group = st.CurveID.String()
 					res.PQ = pqGroups[st.CurveID]

@@ -16,15 +16,25 @@ def main():
     for f in sys.argv[2:]:
         rows += [json.loads(l) for l in open(f) if l.strip()]
     rows.sort(key=lambda r: r['host'])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import asn as asnmod
+    A = asnmod.load(os.environ.get('IP2ASN', ''))
+    for r in rows:
+        r['asn'], r['as_name'], r['provider'] = '', '', ''
+        if A and r.get('ip'):
+            hit = A.lookup(r['ip'])
+            if hit:
+                r['asn'], r['as_name'] = hit
+                r['provider'] = asnmod.PROVIDERS.get(hit[0], 'other / self-hosted')
     # host-level CSV
     with open(D('data', 'latest.csv'), 'w', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['host', 'domain', 'agency', 'organization', 'status', 'tls_version', 'group', 'pq', 'cnsa_hybrid_secp384r1mlkem1024',
-                    'cipher', 'cert_sig_alg', 'cert_key_alg', 'cert_chain_valid', 'scan_time'])
+                    'cipher', 'cert_sig_alg', 'cert_key_alg', 'cert_chain_valid', 'scan_time', 'ip', 'asn', 'as_name', 'provider'])
         for r in rows:
             w.writerow([r['host'], r['domain'], r['agency'], r['organization'], r['status'], r.get('tls_version', ''), r.get('group', ''),
                         r['pq'], r.get('cnsa_hybrid_secp384r1mlkem1024', ''), r.get('cipher', ''), r.get('cert_sig_alg', ''),
-                        r.get('cert_key_alg', ''), r['cert_chain_valid'], r['time']])
+                        r.get('cert_key_alg', ''), r['cert_chain_valid'], r['time'], r.get('ip', ''), r['asn'], r['as_name'], r['provider']])
     # domain level
     dom = collections.defaultdict(list)
     for r in rows:
@@ -42,6 +52,8 @@ def main():
     n_tls13 = sum(dstat[d]['tls13'] for d in resp)
     hosts_ok = [r for r in rows if r['status'] == 'ok']
     groups = collections.Counter(r.get('group', '') for r in hosts_ok)
+    prov_pq = collections.Counter(r['provider'] or 'unknown' for r in hosts_ok if r['pq'])
+    prov_all = collections.Counter(r['provider'] or 'unknown' for r in hosts_ok)
     sigs = collections.Counter(r.get('cert_sig_alg', '') for r in hosts_ok)
     # agency level
     ag = collections.defaultdict(lambda: {'domains': 0, 'responding': 0, 'pq': 0, 'cnsa': 0})
@@ -70,7 +82,8 @@ def main():
                'pq_share': n_pq / n_resp, 'cnsa_hybrid_domains': n_cnsa, 'tls13_domains': n_tls13,
                'agencies_responding': len(ag_resp), 'agencies_no_pq': len(ag_none),
                'groups': dict(groups.most_common()), 'cert_sig_algs': dict(sigs.most_common()), 'hosts_scanned': len(rows),
-               'hosts_ok': len(hosts_ok)}
+               'hosts_ok': len(hosts_ok), 'pq_hosts_by_provider': dict(prov_pq.most_common()),
+               'hosts_by_provider': dict(prov_all.most_common())}
     json.dump(summary, open(D('data', 'summary.json'), 'w'), indent=1)
     build_site(summary, agencies, trend)
     print(json.dumps({k: v for k, v in summary.items() if k not in ('groups', 'cert_sig_algs')}, indent=1))
@@ -98,6 +111,12 @@ def build_site(S, agencies, trend):
     else:
         chart = '<p><small>The weekly trend line appears after the second weekly scan.</small></p>'
     grp = ', '.join(f'{html.escape(g)}: {n}' for g, n in S['groups'].items())
+    pv = S.get('pq_hosts_by_provider', {})
+    prov = ''
+    if pv and not (len(pv) == 1 and 'unknown' in pv):
+        tot = sum(pv.values()); cdn = sum(n for k, n in pv.items() if k not in ('other / self-hosted', 'unknown'))
+        prov = (f'<h2>Who terminates the post-quantum TLS?</h2><p>Of the {tot} hosts that negotiated a PQ group, <b>{cdn} ({pct(cdn / tot)})</b> are served from a well-known CDN or cloud network (by the IP\'s autonomous system, iptoasn.com data): '
+                + ', '.join(f'{html.escape(k)} {n}' for k, n in pv.items()) + '.</p>')
     sig = ', '.join(f'{html.escape(g)}: {n}' for g, n in list(S['cert_sig_algs'].items())[:6])
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PQ Pulse: post-quantum readiness of the US federal web</title>
@@ -107,7 +126,7 @@ def build_site(S, agencies, trend):
 <p><b>{S['pq_domains']}</b> of {S['responding_domains']} responding federal .gov domains (apex or www) negotiated a hybrid post-quantum TLS key exchange (ML-KEM). <b>{S['agencies_no_pq']}</b> of {S['agencies_responding']} federal organizations have <b>no</b> domain that does.
 Only <b>{S['cnsa_hybrid_domains']}</b> domains accepted the CNSA 2.0-level hybrid <code>SecP384r1MLKEM1024</code> (ML-KEM-1024).</p>
 <p><small>Context: on 2 December 2026 NSA advised an immediate transition to post-quantum cryptography for national security systems, and CNSA 2.0 applies to new NSS acquisitions from 1 January 2027. Public federal websites are not themselves national security systems; this tracker measures the public web's readiness as a visible indicator. These are measurements, not a compliance assessment.</small></p>
-<h2>Weekly trend</h2>{chart}
+{prov}<h2>Weekly trend</h2>{chart}
 <h2>By organization</h2><p><small>Sorted by share of responding domains that negotiate PQ key exchange. Organization = "Organization name" in CISA's .gov registry data.</small></p>
 <table><tr><th>organization</th><th>responding domains</th><th>PQ domains</th><th>PQ share</th><th>CNSA hybrid (ML-KEM-1024)</th></tr>{''.join(rows)}</table>
 <h2>Details</h2><p>Negotiated groups (hosts): {grp}.<br>Certificate signature algorithms (hosts): {sig}.</p>

@@ -22,5 +22,11 @@
   "SHA384-RSA": 1
  },
  "hosts_scanned": 2642,
- "hosts_ok": 2019
+ "hosts_ok": 2019,
+ "pq_hosts_by_provider": {
+  "unknown": 1241
+ },
+ "hosts_by_provider": {
+  "unknown": 2019
+ }
 }

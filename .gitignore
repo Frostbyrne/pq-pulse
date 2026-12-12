@@ -3,3 +3,4 @@ shard*.tsv
 shard-*.jsonl
 dl/
 __pycache__/
+data/current-federal.csv

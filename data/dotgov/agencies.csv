@@ -1,58 +1,58 @@
 agency,domains,responding_domains,pq_domains,pq_share,cnsa_hybrid_domains
 American Samoa,6,5,5,1.0,0
 Northern Mariana Islands,3,2,2,1.0,0
-Nebraska,165,118,90,0.7627,6
+District of Columbia,22,11,9,0.8182,1
+Nebraska,165,117,90,0.7692,6
 Arizona,290,245,186,0.7592,15
-South Dakota,75,58,44,0.7586,3
+South Dakota,75,60,45,0.75,3
 Puerto Rico,9,4,3,0.75,0
-Louisiana,135,92,68,0.7391,5
-District of Columbia,22,11,8,0.7273,1
-Idaho,107,82,58,0.7073,4
-Arkansas,450,271,188,0.6937,26
+Louisiana,135,93,69,0.7419,5
+Idaho,107,82,59,0.7195,4
+Arkansas,458,278,195,0.7014,27
 Iowa,236,189,131,0.6931,5
-Kentucky,245,193,129,0.6684,28
+Kentucky,245,191,130,0.6806,28
+Hawaii,16,12,8,0.6667,1
+Missouri,387,281,187,0.6655,25
+Wisconsin,851,700,463,0.6614,49
 Vermont,104,94,62,0.6596,11
-Wisconsin,851,701,459,0.6548,49
-Missouri,387,284,185,0.6514,25
+Indiana,162,123,81,0.6585,4
 Nevada,57,43,28,0.6512,1
+Illinois,474,353,229,0.6487,30
 Alaska,66,51,33,0.6471,4
-Illinois,474,353,228,0.6459,29
-Indiana,162,121,78,0.6446,6
-South Carolina,157,123,79,0.6423,12
-Minnesota,650,577,370,0.6412,59
-North Carolina,411,344,219,0.6366,28
-New York,1464,1326,840,0.6335,130
-Michigan,677,548,346,0.6314,26
-Maryland,130,112,70,0.625,15
-Kansas,259,201,125,0.6219,19
+South Carolina,157,124,80,0.6452,13
+North Carolina,414,344,221,0.6424,27
+Minnesota,652,578,370,0.6401,60
+Michigan,677,548,349,0.6369,26
+New York,1466,1329,844,0.6351,133
 New Jersey,340,269,167,0.6208,23
-Montana,146,120,73,0.6083,14
-Utah,412,376,227,0.6037,35
-Florida,565,449,270,0.6013,45
+Maryland,130,113,70,0.6195,15
+Kansas,259,202,125,0.6188,19
+Montana,146,119,73,0.6134,14
+Florida,566,450,274,0.6089,45
+Utah,412,373,225,0.6032,35
+West Virginia,162,118,71,0.6017,8
 U.S. Virgin Islands,6,5,3,0.6,0
-West Virginia,162,119,71,0.5966,8
-Ohio,730,557,328,0.5889,46
-New Mexico,111,92,54,0.587,11
-Hawaii,16,12,7,0.5833,1
-Connecticut,200,162,94,0.5802,26
-California,909,707,408,0.5771,56
-Georgia,362,294,169,0.5748,38
-Alabama,277,208,118,0.5673,15
-New Hampshire,243,192,106,0.5521,28
-Oklahoma,279,174,96,0.5517,23
-Pennsylvania,405,314,171,0.5446,24
-Colorado,285,218,118,0.5413,7
+Ohio,734,559,333,0.5957,48
+New Mexico,112,93,55,0.5914,11
+Alabama,278,206,121,0.5874,15
+Georgia,362,294,171,0.5816,39
+Connecticut,200,162,94,0.5802,28
+California,911,709,408,0.5755,59
+New Hampshire,243,193,108,0.5596,29
+Oklahoma,280,173,96,0.5549,23
+Pennsylvania,405,314,172,0.5478,20
+Colorado,285,218,119,0.5459,7
+Mississippi,135,90,49,0.5444,5
 Washington,262,215,116,0.5395,28
-Mississippi,135,89,48,0.5393,5
-Maine,155,138,74,0.5362,21
-Texas,778,634,332,0.5237,70
-Tennessee,368,300,154,0.5133,26
-Rhode Island,66,59,30,0.5085,6
-Virginia,256,205,103,0.5024,24
+Maine,155,139,74,0.5324,21
+Texas,778,636,332,0.522,71
+Rhode Island,66,58,30,0.5172,6
+Tennessee,369,300,154,0.5133,25
+Virginia,257,207,106,0.5121,25
 Delaware,25,20,10,0.5,1
-North Dakota,79,58,27,0.4655,4
+North Dakota,79,57,27,0.4737,4
 Wyoming,83,65,30,0.4615,9
-Oregon,301,244,111,0.4549,25
-Massachusetts,378,322,135,0.4193,48
+Oregon,302,244,111,0.4549,25
+Massachusetts,379,321,135,0.4206,49
 Guam,3,3,1,0.3333,0
 unknown,1,1,0,0.0,0

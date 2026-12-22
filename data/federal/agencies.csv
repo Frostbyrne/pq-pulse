@@ -3,15 +3,18 @@ Library of Congress,34,30,30,1.0,0
 Department of Transportation,18,15,15,1.0,0
 Federal Trade Commission,14,14,14,1.0,0
 Consumer Product Safety Commission,10,10,10,1.0,0
+Corporation for National and Community Service,12,9,9,1.0,0
 Consumer Financial Protection Bureau,9,9,9,1.0,0
 Board of Governors of the Federal Reserve,13,8,8,1.0,0
 United States Agency for Global Media,6,5,5,1.0,0
-Small Business Administration,5,5,5,1.0,0
+Small Business Administration,5,5,5,1.0,1
 Federal Communications Commission,4,4,4,1.0,0
 Presidio Trust,4,4,4,1.0,0
 Commodity Futures Trading Commission,4,3,3,1.0,0
+Council of the Inspectors General on Integrity and Efficiency,4,3,3,1.0,0
 Court Services and Offender Supervision Agency for the District of Columbia,3,3,3,1.0,0
 United States Senate,3,3,3,1.0,0
+Peace Corps,3,3,3,1.0,0
 Supreme Court of the United States,8,3,3,1.0,0
 U.S. Semiquincentennial Commission,3,2,2,1.0,0
 .gov Administration,22,2,2,1.0,0
@@ -27,6 +30,7 @@ American Battle Monuments Commission,1,1,1,1.0,0
 Access Board,1,1,1,1.0,0
 Adams Memorial Commission,1,1,1,1.0,0
 United States African Development Foundation,2,1,1,1.0,0
+"National Railroad Passenger Corporation, Office of Inspector General",1,1,1,1.0,0
 "Architect of the Capitol, Office of Inspector General",1,1,1,1.0,0
 Appalachian Regional Commission,1,1,1,1.0,0
 Arctic Research Commission,1,1,1,1.0,0
@@ -56,7 +60,6 @@ Pension Benefit Guaranty Corporation,1,1,1,1.0,0
 Gulf Coast Ecosystem Restoration Council,1,1,1,1.0,0
 Southwest Border Regional Commission,1,1,1,1.0,0
 Southeast Crescent Regional Commission,1,1,1,1.0,0
-Selective Service System,1,1,1,1.0,0
 Surface Transportation Board,1,1,1,1.0,0
 Stennis Center for Public Service,1,1,1,1.0,0
 Harry S Truman Scholarship Foundation,1,1,1,1.0,0
@@ -69,12 +72,11 @@ United States Tax Court,1,1,1,1.0,0
 Trade And Development Agency,1,1,1,1.0,0
 United States House of Representatives,29,20,19,0.95,1
 Department of Homeland Security,40,37,35,0.9459,0
-Executive Office of the President,64,48,45,0.9375,2
+Executive Office of the President,65,49,46,0.9388,2
 Department of Labor,29,27,25,0.9259,3
 Administrative Office of the United States Courts,14,10,9,0.9,1
-Corporation for National and Community Service,12,9,8,0.8889,0
+Department of Justice,61,51,44,0.8627,0
 National Archives and Records Administration,33,32,27,0.8438,0
-Department of Justice,61,51,43,0.8431,0
 Department of Commerce,64,57,48,0.8421,1
 Office of the Director of National Intelligence,15,11,9,0.8182,0
 Government Accountability Office,8,5,4,0.8,0
@@ -82,8 +84,7 @@ Department of State,30,18,14,0.7778,0
 Government Publishing Office,16,14,10,0.7143,0
 Department of Education,11,9,6,0.6667,0
 Federal Retirement Thrift Investment Board,5,3,2,0.6667,0
-Peace Corps,3,3,2,0.6667,0
-Department of Health and Human Services,121,103,67,0.6505,6
+Department of Health and Human Services,117,103,67,0.6505,6
 Department of the Interior,64,54,34,0.6296,1
 Federal Deposit Insurance Corporation,5,5,3,0.6,0
 Department of Defense,41,27,15,0.5556,0
@@ -101,7 +102,6 @@ Architect of the Capitol,13,7,3,0.4286,0
 Department of Energy,60,47,20,0.4255,0
 Department of Veterans Affairs,5,5,2,0.4,0
 United States Postal Service,10,3,1,0.3333,0
-Council of the Inspectors General on Integrity and Efficiency,4,3,1,0.3333,0
 Social Security Administration,3,3,1,0.3333,0
 Environmental Protection Agency,13,10,3,0.3,0
 Department of Agriculture,29,26,7,0.2692,0
@@ -120,7 +120,6 @@ Advisory Council on Historic Preservation,2,1,0,0.0,0
 Administrative Conference of the United States,1,1,0,0.0,0
 Federal Mediation and Conciliation Service,2,1,0,0.0,0
 Armed Forces Retirement Home,1,1,0,0.0,0
-"National Railroad Passenger Corporation, Office of Inspector General",1,1,0,0.0,0
 Appraisal Subcommittee of the Federal Financial Institutions Examination Council,1,1,0,0.0,0
 U.S. Commission of Fine Arts,1,1,0,0.0,0
 Delta Regional Authority,1,1,0,0.0,0
@@ -141,6 +140,7 @@ Postal Regulatory Commission,1,1,0,0.0,0
 Railroad Retirement Board,1,1,0,0.0,0
 State Justice Institute,1,1,0,0.0,0
 Social Security Advisory Board,1,1,0,0.0,0
+Selective Service System,1,1,0,0.0,0
 U.S.-China Economic and Security Review Commission,1,1,0,0.0,0
 United States Sentencing Commission,1,1,0,0.0,0
 John F. Kennedy Center for the Performing Arts,1,0,0,,0

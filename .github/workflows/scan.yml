@@ -46,8 +46,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with: { go-version: '1.26.x' }
       - name: build host list (minus opt-outs)
         run: |
@@ -66,7 +66,7 @@ jobs:
         run: |
           cd scanner && go build -o scanner . && cd ..
           timeout 23m ./scanner/scanner -in shard.tsv -out shard-${{ matrix.shard }}.jsonl -rate 1.5 -workers 6 || echo "scan ended early (partial shard kept)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl", if-no-files-found: ignore }
   publish:
@@ -75,8 +75,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: { path: dl, pattern: "shard-*", merge-multiple: true }
       - name: aggregate and publish (retry on concurrent pushes)
         run: |

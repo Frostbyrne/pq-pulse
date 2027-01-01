@@ -19,12 +19,16 @@ NSA's 2 December 2026 advisory calls for an immediate transition to post-quantum
 ## Reproduce
 
 ```sh
-curl -fsSL -o data/current-federal.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv
-python3 tools/build_hosts.py data/current-federal.csv data/hosts.tsv
+curl -fsSL -o current-federal.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv
+python3 tools/build_hosts.py federal current-federal.csv hosts.tsv
 (cd scanner && go build -o scanner .)        # Go >= 1.26 (SecP384r1MLKEM1024 support)
-./scanner/scanner -in data/hosts.tsv -out scan.jsonl -rate 3
-python3 tools/aggregate.py "$(date -u +%F)" scan.jsonl
+./scanner/scanner -in hosts.tsv -out scan.jsonl -rate 3
+python3 tools/aggregate.py federal "$(date -u +%F)" scan.jsonl
 ```
+
+## Data notes
+
+- **State, local and tribal .gov, 2026-12-26:** incomplete scan. 2 of 24 shards failed to download the host list, so about 2,600 of 32,000 hosts were not scanned. The published count of CNSA-hybrid domains (1,098) is too low to compare with the week before (1,185) and has been removed from `trend.csv`. On the 29,244 hosts scanned in both weeks, it rose from 1,082 to 1,098, and the post-quantum share rose from 60.4% to 61.7%. Since 2027-01-01, incomplete scans are not published.
 
 ## Provenance
 

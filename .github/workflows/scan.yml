@@ -10,6 +10,10 @@ on:
         description: 'federal | dotgov | tranco | sp500'
         required: true
         default: federal
+      dry_run:
+        description: 'test the workflow: 20 hosts per shard, publish nothing'
+        type: boolean
+        default: false
   schedule:
     - { cron: '23 6 * * 2' }    # federal, Tuesdays
     - { cron: '7 2 * * 6' }     # dotgov, Saturdays (overnight UTC)
@@ -36,6 +40,22 @@ jobs:
           case "$ds" in federal) n=2 ;; dotgov) n=24 ;; tranco) n=40 ;; sp500) n=1 ;; *) echo "bad dataset"; exit 1 ;; esac
           echo "dataset=$ds" >> $GITHUB_OUTPUT; echo "n=$n" >> $GITHUB_OUTPUT
           echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v7
+      # one list for all shards: separate downloads could fail or differ between shards
+      - name: build host list
+        run: |
+          ds=${{ steps.p.outputs.dataset }}
+          get() { curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -o "$1" "$2"; }
+          case "$ds" in
+            federal) get src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv ;;
+            dotgov) get src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv ;;
+            tranco) get t.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q t.zip && mv top-1m.csv src.csv ;;
+            sp500) cp data/sp500/sp500-list.csv src.csv ;;
+          esac
+          python3 tools/build_hosts.py "$ds" src.csv hosts.tsv $(date -u +%G%V)
+          test "$(wc -l < hosts.tsv)" -gt 500
+      - uses: actions/upload-artifact@v7
+        with: { name: hosts, path: hosts.tsv }
   scan:
     needs: plan
     runs-on: ubuntu-latest
@@ -49,18 +69,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with: { go-version: '1.26.x' }
-      - name: build host list (minus opt-outs)
+      - uses: actions/download-artifact@v8
+        with: { name: hosts }
+      - name: select this shard (minus opt-outs)
         run: |
-          ds=${{ needs.plan.outputs.dataset }}
-          case "$ds" in
-            federal) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv ;;
-            dotgov) curl -fsSL -o src.csv https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv ;;
-            tranco) curl -fsSL -L -o t.zip https://tranco-list.eu/top-1m.csv.zip && unzip -o -q t.zip && mv top-1m.csv src.csv ;;
-            sp500) cp data/sp500/sp500-list.csv src.csv ;;
-          esac
-          python3 tools/build_hosts.py "$ds" src.csv hosts.tsv $(date -u +%Y%V)
           touch data/optout.txt
           python3 tools/shard.py hosts.tsv data/optout.txt ${{ matrix.shard }} ${{ needs.plan.outputs.n }} > shard.tsv
+          if [ "${{ inputs.dry_run }}" = true ]; then head -21 shard.tsv > s && mv s shard.tsv; fi
           wc -l shard.tsv
       - name: scan
         run: |
@@ -68,10 +83,12 @@ jobs:
           timeout 23m ./scanner/scanner -in shard.tsv -out shard-${{ matrix.shard }}.jsonl -rate 1.5 -workers 6 || echo "scan ended early (partial shard kept)"
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl", if-no-files-found: ignore }
+        with: { name: "shard-${{ matrix.shard }}", path: "shard-*.jsonl", if-no-files-found: error }
   publish:
     needs: [plan, scan]
-    if: always() && needs.scan.result != 'cancelled'
+    # Publish complete scans only. Apex and www hosts of a domain sit in different shards, so a missing shard
+    # biases the domain-level counts (2026-12-26). Re-run the failed shards to publish.
+    if: needs.scan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -88,6 +105,7 @@ jobs:
             python3 tools/aggregate.py "$ds" "$d" dl/*.jsonl
             git add data docs
             git diff --cached --quiet && exit 0
+            if [ "${{ inputs.dry_run }}" = true ]; then git diff --cached --stat; exit 0; fi
             git commit -q -m "scan $ds $d"
             git push -q origin HEAD:master && exit 0
             sleep 10

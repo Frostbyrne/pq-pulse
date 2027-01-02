@@ -29,6 +29,7 @@ python3 tools/aggregate.py federal "$(date -u +%F)" scan.jsonl
 ## Data notes
 
 - **State, local and tribal .gov, 2026-12-26:** incomplete scan. 2 of 24 shards failed to download the host list, so about 2,600 of 32,000 hosts were not scanned. The published count of CNSA-hybrid domains (1,098) is too low to compare with the week before (1,185) and has been removed from `trend.csv`. On the 29,244 hosts scanned in both weeks, it rose from 1,082 to 1,098, and the post-quantum share rose from 60.4% to 61.7%. Since 2027-01-01, incomplete scans are not published.
+- **State, local and tribal .gov, 2027-01-02:** the CNSA-hybrid count (1,147, against 1,185 on 2026-12-19) fell mostly because of timeouts, not withdrawn support. 92 hosts that accepted the hybrid on 2026-12-19 no longer did; 73 of them timed out, 72 of those at one hosting network (Enflow B.V., AS209626), where the other 642 hosts we compared answered normally. Each host gets one attempt per scan, so changes of a few percent in this count can come from timeouts.
 
 ## Provenance
 
